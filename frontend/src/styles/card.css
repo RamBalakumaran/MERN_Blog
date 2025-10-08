@@ -1,0 +1,213 @@
+/* Main container for the post cards */
+.posts-container {
+  display: grid;
+  /* Creates responsive columns: 1 on small screens, 2 on medium, 3 on large */
+  grid-template-columns: 1fr;
+  gap: 30px;
+  padding: 20px 0;
+}
+
+@media (min-width: 768px) {
+  .posts-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .posts-container {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Individual card styling */
+.post-card {
+  background: var(--card-background);
+  border-radius: 16px; /* Softer corners */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.post-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+}
+
+/* Media container */
+.card-media {
+  width: 100%;
+  height: 220px;
+  background-color: #e9ecef;
+}
+
+.card-media img,
+.card-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Content area */
+.card-content {
+  padding: 20px 25px; /* More horizontal padding */
+  flex-grow: 1;
+}
+
+.card-content h4 {
+  margin: 0 0 8px 0;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--heading-color);
+}
+
+.card-content .author {
+  font-size: 0.9rem;
+  color: #777;
+  margin-bottom: 15px;
+  font-style: italic;
+}
+
+.card-content .text-content {
+  font-size: 1rem;
+  color: var(--text-color);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+/* Social interaction bar (Likes, Comments, Share) */
+.card-social {
+  padding: 12px 25px;
+  border-top: 1px solid #f0f0f0;
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  font-size: 0.95rem;
+  color: #666;
+}
+
+.social-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px; /* More space between icon and text */
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #666;
+  padding: 8px;
+  border-radius: 8px;
+  transition: all 0.2s ease-in-out;
+}
+
+.social-btn:hover {
+  color: var(--primary-color);
+  background-color: rgba(74, 144, 226, 0.1);
+}
+
+.like-btn.liked {
+  color: #e74c3c;
+  font-weight: 600;
+}
+
+.like-btn.liked:hover {
+  background-color: rgba(231, 76, 60, 0.1);
+}
+
+/* Comments section */
+.comments-section {
+  padding: 10px 25px;
+  background-color: #f8f9fa; /* Lighter background */
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+.comment {
+  padding: 12px 0;
+  border-bottom: 1px solid #e9ecef;
+}
+.comment:last-child { border-bottom: none; }
+
+.comment strong { color: var(--heading-color); font-weight: 600; }
+.comment p { margin: 4px 0 0 0; color: #555; word-wrap: break-word; }
+
+/* Comment input form */
+.comment-form {
+  display: flex;
+  gap: 10px;
+  padding: 15px 25px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.comment-input {
+  flex-grow: 1;
+  border: 1px solid #ddd;
+  background-color: #f1f3f5;
+  border-radius: 20px;
+  padding: 10px 15px;
+  font-size: 0.9rem;
+  transition: all 0.3s;
+}
+.comment-input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  background-color: #fff;
+  box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.15);
+}
+
+.comment-submit {
+  border: none;
+  background-color: #3a7ac8;
+  color: white;
+  font-weight: 500;
+  border-radius: 20px;
+  padding: 10px 18px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+.comment-submit:hover {
+  background-color: #3a7ac8;
+  transform: scale(1.05);
+}
+
+/* Edit/Delete actions area */
+.card-actions {
+  background-color: #fdfdfe;
+  padding: 10px 25px;
+  border-top: 1px solid #f0f0f0;
+  display: flex;
+  justify-content: flex-end; /* Pushes buttons to the right */
+  gap: 20px;
+}
+
+.card-actions .action-link,
+.card-actions .delete-btn {
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 5px 10px;
+  border-radius: 6px;
+  transition: all 0.2s ease-in-out;
+}
+
+.card-actions .action-link {
+  text-decoration: none;
+  color: var(--primary-color);
+}
+.card-actions .action-link:hover {
+  background-color: rgba(74, 144, 226, 0.1);
+}
+
+.card-actions .delete-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  color: #e74c3c;
+}
+.card-actions .delete-btn:hover {
+  background-color: rgba(231, 76, 60, 0.1);
+}

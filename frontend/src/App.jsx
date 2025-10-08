@@ -1,28 +1,29 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import './styles/App.css'; // Import global styles
 
-// Import CSS
-import './styles/App.css';
-
-// Import Components
 import Navbar from './components/Navbar.jsx';
 import PostsList from './components/PostsList.jsx';
 import EditPost from './components/EditPost.jsx';
 import CreatePost from './components/CreatePost.jsx';
+import Login from './components/Login.jsx';
+import Register from './components/Register.jsx';
 
 function App() {
+  const token = localStorage.getItem('token');
   return (
     <Router>
       <Navbar />
-      <div className="container">
+      <main className="container">
         <Routes>
-          <Route path="/" exact element={<PostsList />} />
-          <Route path="/edit/:id" element={<EditPost />} />
-          <Route path="/create" element={<CreatePost />} />
+          <Route path="/" element={<PostsList />} />
+          <Route path="/login" element={token ? <Navigate to="/" /> : <Login />} />
+          <Route path="/register" element={token ? <Navigate to="/" /> : <Register />} />
+          <Route path="/create" element={token ? <CreatePost /> : <Navigate to="/login" />} />
+          <Route path="/edit/:id" element={token ? <EditPost /> : <Navigate to="/login" />} />
         </Routes>
-      </div>
+      </main>
     </Router>
   );
 }
-
 export default App;

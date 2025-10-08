@@ -17,6 +17,7 @@
 .navbar-nav {
   list-style: none;
   display: flex;
+  align-items: center;
   margin: 0;
   padding: 0;
 }
@@ -36,4 +37,11 @@
 
 .nav-link:hover {
   background-color: #34495e;
+}
+
+.logout-btn {
+  background: none;
+  border: none;
+  font-family: inherit;
+  cursor: pointer;
 }

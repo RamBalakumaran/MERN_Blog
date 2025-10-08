@@ -1,54 +1,73 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import '../styles/Form.css';
 
 export default function EditPost() {
   const [title, setTitle] = useState('');
   const [content, setContent] = useState('');
-  const [author, setAuthor] = useState('');
+  const [media, setMedia] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+  const [currentMediaUrl, setCurrentMediaUrl] = useState('');
+  
+  const navigate = useNavigate();
   const { id } = useParams();
 
   useEffect(() => {
-    axios.get(`http://localhost:5000/posts/${id}`)
-      .then(response => {
-        setTitle(response.data.title);
-        setContent(response.data.content);
-        setAuthor(response.data.author);
-      })
-      .catch(error => console.log(error));
+    const token = localStorage.getItem('token');
+    axios.get(`http://localhost:5000/api/posts/${id}`, {
+      headers: { 'Authorization': `Bearer ${token}` }
+    })
+    .then(res => {
+      setTitle(res.data.title);
+      setContent(res.data.content);
+      setCurrentMediaUrl(res.data.mediaUrl);
+    })
+    .catch(err => {
+      console.error("Failed to fetch post for editing:", err);
+      setError("Failed to load post data.");
+    });
   }, [id]);
 
-  const onSubmit = (e) => {
+  const handleMediaChange = (e) => setMedia(e.target.files[0]);
+
+  const onSubmit = async (e) => {
     e.preventDefault();
-    const post = { title, content, author };
-
-    axios.post(`http://localhost:5000/posts/update/${id}`, post)
-      .then(res => console.log(res.data));
-
-    window.location = '/';
+    setLoading(true);
+    setError('');
+    const formData = new FormData();
+    formData.append('title', title);
+    formData.append('content', content);
+    if (media) formData.append('media', media);
+    const token = localStorage.getItem('token');
+    try {
+      await axios.post(`http://localhost:5000/api/posts/update/${id}`, formData, {
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+      navigate('/');
+    } catch (err) {
+      const errorMsg = err.response ? err.response.data.message : err.message;
+      setError(`Failed to update post: ${errorMsg}`);
+      setLoading(false);
+    }
   };
 
   return (
     <div>
-      <h3>Edit Blog Post</h3>
+      <h3>Edit Post</h3>
       <div className="form-container">
         <form onSubmit={onSubmit}>
+          {error && <p style={{ color: 'red' }}>{error}</p>}
+          <div className="form-group"><label>Title:</label><input type="text" required className="form-control" value={title} onChange={(e) => setTitle(e.target.value)} /></div>
           <div className="form-group">
-            <label>Title: </label>
-            <input type="text" required className="form-control" value={title} onChange={(e) => setTitle(e.target.value)} />
+              <label>Current Media:</label>
+              {currentMediaUrl ? <img src={currentMediaUrl} alt="Current media" style={{maxWidth: '200px', display: 'block', marginBottom: '10px'}}/> : <p>No media attached.</p>}
+              <label>Upload New Media (optional):</label>
+              <input type="file" className="form-control" accept="image/*,video/*" onChange={handleMediaChange} />
           </div>
-          <div className="form-group">
-            <label>Content: </label>
-            <textarea required className="form-control" value={content} onChange={(e) => setContent(e.target.value)} />
-          </div>
-          <div className="form-group">
-            <label>Author: </label>
-            <input type="text" required className="form-control" value={author} onChange={(e) => setAuthor(e.target.value)} />
-          </div>
-          <div className="form-group">
-            <input type="submit" value="Update Post" className="btn-primary" />
-          </div>
+          <div className="form-group"><label>Content:</label><textarea required rows="10" className="form-control" value={content} onChange={(e) => setContent(e.target.value)} /></div>
+          <div className="form-group"><input type="submit" value={loading ? "Updating..." : "Update Post"} className="btn-primary" disabled={loading} /></div>
         </form>
       </div>
     </div>
